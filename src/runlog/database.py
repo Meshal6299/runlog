@@ -6,6 +6,7 @@ from pathlib import Path
 def get_connection():
     path = os.getenv("DATABASE_PATH", "runlog.db")
     conn = sqlite3.connect(path)
+    conn.execute("PRAGMA foreign_keys = ON")
     conn.row_factory = sqlite3.Row
     return conn
 

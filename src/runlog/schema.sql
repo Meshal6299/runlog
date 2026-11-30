@@ -11,7 +11,7 @@ create table if not exists tags(
 
 create table if not exists runs (
     id integer unique primary key,
-    user_id integer not null references user(id),
+    user_id integer not null references users(id),
     run_date date not null,
     distance_km float not null,
     duration_seconds integer not null,
